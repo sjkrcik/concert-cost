@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: light --default, dark, cupcake, synthwave, emerald, corporate;
+}
+
+:root {
+  --page-max: 72rem;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+/* Page rhythm */
+.page-container {
+  @apply container mx-auto px-4 max-w-[var(--page-max)];
+}
+
+.page-section {
+  @apply space-y-8;
+}
+
+.page-enter {
+  animation: fade-in-up 0.45s ease-out both;
+}
+
+/* Typography helpers */
+.text-page-title {
+  @apply text-2xl sm:text-3xl font-bold tracking-tight;
+}
+
+.text-section-title {
+  @apply text-lg font-semibold;
+}
+
+.text-body-muted {
+  @apply text-base text-base-content/80;
+}
+
+.text-micro {
+  @apply text-xs text-base-content/60;
+}
+
+/* Cards */
+.card-elevated {
+  background-color: var(--color-base-100);
+  border: 1px solid var(--color-base-300);
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.08);
+}
+
+.card-flat {
+  background-color: var(--color-base-100);
+  border: 1px solid var(--color-base-300);
+  border-radius: 1rem;
+}
+
+.card-glass {
+  background-color: color-mix(in oklab, var(--color-base-100) 95%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in oklab, var(--color-base-300) 80%, transparent);
+  border-radius: 1rem;
+  box-shadow: 0 10px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+/* Interactive defaults */
+.btn,
+.input,
+.select,
+.textarea,
+.tab,
+.link {
+  @apply transition-colors duration-200;
+}
+
+/* Use with daisyUI: class="input input-bordered input-field" */
+.input-field {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: var(--radius-field, 0.75rem);
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-blob {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(8px, -8px);
+  }
+}
+
+@keyframes total-bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-float-blob {
+  animation: float-blob 7s ease-in-out infinite;
+}
+
+.animate-total-bump {
+  animation: total-bump 0.35s ease-out;
+}
+
+.alert-enter {
+  animation: fade-in-up 0.3s ease-out both;
+}
+
+.stagger-1 {
+  animation-delay: 0.05s;
+}
+.stagger-2 {
+  animation-delay: 0.1s;
+}
+.stagger-3 {
+  animation-delay: 0.15s;
+}
+.stagger-4 {
+  animation-delay: 0.2s;
+}
+
+.stat-card-enter {
+  animation: fade-in-up 0.4s ease-out both;
+}
+
+.empty-icon-pulse {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+.safe-area-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Leaflet map markers */
+.map-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+.map-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.25rem;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+  border: 2px solid white;
+}
+
+.map-pin-home {
+  background: color-mix(in oklab, var(--color-primary) 90%, white);
+}
+
+.map-pin-concert {
+  background: color-mix(in oklab, var(--pin-color, var(--color-secondary)) 85%, white);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-float-blob,
+  .empty-icon-pulse {
+    animation: none !important;
+  }
+}
